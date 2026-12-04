@@ -155,6 +155,50 @@
 					}
 }
 
+funcao exibir_menu_principal() {
+    limpa()
+    escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
+    escreva("----------------------------------------\n")
+    escreva("MENU PRINCIPAL\n")
+    escreva("1. Ver Produtos e Adicionar ao Carrinho (CREATE)\n")
+    escreva("2. Ver Meus Itens no Carrinho (READ)\n")
+    escreva("3. Alterar Quantidade no Carrinho (UPDATE)\n")
+    escreva("4. Remover Item do Carrinho (DELETE)\n")
+    escreva("0. Finalizar Compra e Ir ao Pagamento\n")
+    escreva("Escolha uma opção: ")
+    leia(opcao_menu_principal)
+}
+
+funcao exibir_menu_pagamento() {
+    limpa()
+    escreva("--- FORMA DE PAGAMENTO ---")
+    escreva("\n1. Pagamento via PIX (10% de desconto)")
+    escreva("\n2. Cartão de Crédito (Valor normal)")
+    escreva("\nEscolha a forma de pagamento: ")
+    leia(opcao_pagamento)
+
+    escolha (opcao_pagamento)
+    {
+        caso 1:
+            valor_desconto = valor_total_bruto * 0.10
+            valor_final = valor_total_bruto - valor_desconto
+            pare
+
+        caso 2:
+            valor_desconto = 0.0
+            valor_final = valor_total_bruto
+            pare
+
+        caso contrario:
+            escreva("\nOpção inválida! Processando valor normal.\n")
+            valor_desconto = 0.0
+            valor_final = valor_total_bruto
+            pare
+    }
+}
+
+
+
     funcao remover_item() {
 	   limpa()
 					escreva("--- REMOVER ITEM DO CARRINHO ---\n")
@@ -164,6 +208,9 @@
 					escreva("Escolha o item que deseja remover totalmente: ")
 
 }
+
+
+
           
   funcao inicio() {
   
