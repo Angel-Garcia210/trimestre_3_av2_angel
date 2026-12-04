@@ -155,6 +155,16 @@
 					}
 }
 
+ funcao remover_item() {
+	   limpa()
+					escreva("--- REMOVER ITEM DO CARRINHO ---\n")
+					escreva("1. Camisa Esportiva (No carrinho: ", qtd_carrinho_prod1, ")\n")
+					escreva("2. Boné Casual      (No carrinho: ", qtd_carrinho_prod2, ")\n")
+					escreva("3. Tênis de Corrida (No carrinho: ", qtd_carrinho_prod3, ")\n")
+					escreva("Escolha o item que deseja remover totalmente: ")
+
+}
+
 funcao exibir_menu_principal() {
     limpa()
     escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
@@ -198,15 +208,20 @@ funcao exibir_menu_pagamento() {
 }
 
 
+  funcao exibir_nota_fiscal() {
+    limpa()
+    escreva("========================================\n")
+    escreva("NOTA FISCAL - LOJA VIRTUAL\n")
+    escreva("========================================\n")
 
-    funcao remover_item() {
-	   limpa()
-					escreva("--- REMOVER ITEM DO CARRINHO ---\n")
-					escreva("1. Camisa Esportiva (No carrinho: ", qtd_carrinho_prod1, ")\n")
-					escreva("2. Boné Casual      (No carrinho: ", qtd_carrinho_prod2, ")\n")
-					escreva("3. Tênis de Corrida (No carrinho: ", qtd_carrinho_prod3, ")\n")
-					escreva("Escolha o item que deseja remover totalmente: ")
+    listar_itens_comprados()
 
+    escreva("----------------------------------------\n")
+    escreva("Valor total bruto: R$ ", valor_total_bruto, "\n")
+    escreva("Desconto aplicado: R$ ", valor_desconto, "\n")
+    escreva("Valor final a pagar: R$ ", valor_final, "\n")
+    escreva("========================================\n")
+    escreva("Obrigado por comprar conosco!\n")
 }
 
 
@@ -223,7 +238,6 @@ funcao listar_itens_comprados() {
         escreva("- ", qtd_carrinho_prod3, "x Tênis de Corrida = R$ ", (qtd_carrinho_prod3 * preco_prod3), "\n")
     }
 }
-
 
 
           
